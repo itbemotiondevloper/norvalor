@@ -65,7 +65,7 @@ export default function Footer() {
 
               <a
                 href="mailto:info@norvalor.com"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-mono text-zinc-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-sans font-medium text-zinc-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
               >
                 <span>info@norvalor.com</span>
               </a>
@@ -76,10 +76,6 @@ export default function Footer() {
               <div className="flex items-center gap-1.5">
                 <span className="size-1 rounded-full bg-brand-500" />
                 <span>Fixed-fee scope</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="size-1 rounded-full bg-brand-500" />
-                <span>1-day response time</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="size-1 rounded-full bg-brand-500" />
@@ -95,7 +91,7 @@ export default function Footer() {
                 Send a Project Brief
               </h3>
               <p className="text-xs text-zinc-400 mb-6 font-normal">
-                Direct senior engineer review. We respond within 1 business day.
+                Direct Principal Consultant
               </p>
 
               {submitted ? (
@@ -122,7 +118,7 @@ export default function Footer() {
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="e.g. Marcus Thorne"
+                        placeholder="e.g. John Doe"
                         className="w-full px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-xs sm:text-sm placeholder:text-zinc-600 focus:outline-none focus:border-brand-500 transition-colors"
                       />
                     </div>
@@ -136,7 +132,7 @@ export default function Footer() {
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="marcus@meddevices.com"
+                        placeholder="johndoe@yourcompany.com"
                         className="w-full px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-xs sm:text-sm placeholder:text-zinc-600 focus:outline-none focus:border-brand-500 transition-colors"
                       />
                     </div>
@@ -150,7 +146,7 @@ export default function Footer() {
                       type="text"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      placeholder="e.g. Precision Surgical Instruments LLC"
+                      placeholder="e.g. Your Company Corporation"
                       className="w-full px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-xs sm:text-sm placeholder:text-zinc-600 focus:outline-none focus:border-brand-500 transition-colors"
                     />
                   </div>
@@ -163,7 +159,7 @@ export default function Footer() {
                       rows={3}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Tell us about your device, QMS, MDR files, or direct marking timeline..."
+                      placeholder="Tell us about your device, QMS requirements, MDR files, project timelines, etc."
                       className="w-full px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-white text-xs sm:text-sm placeholder:text-zinc-600 focus:outline-none focus:border-brand-500 transition-colors resize-none"
                     />
                   </div>

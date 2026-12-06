@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Menu, X, Sun, Moon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/components/ThemeProvider";
+import { handleSectionLinkClick } from "@/lib/scroll";
 
 const NAV_LINKS = [
   { name: "Services", href: "/#services" },
@@ -12,6 +13,7 @@ const NAV_LINKS = [
   { name: "Process", href: "/#process" },
   { name: "Pricing", href: "/#pricing" },
   { name: "Readiness Check", href: "/#check" },
+  { name: "Why NORVALOR", href: "/#why" },
 ];
 
 export default function Navbar() {
@@ -57,15 +59,19 @@ export default function Navbar() {
 
           {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-neutral-600 hover:text-black hover:bg-neutral-100 dark:text-zinc-300 dark:hover:text-white dark:hover:bg-white/5 transition-all duration-200"
-              >
-                {link.name}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const sectionId = link.href.replace("/#", "");
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleSectionLinkClick(e, sectionId)}
+                  className="px-3.5 py-1.5 rounded-full text-xs font-medium text-neutral-600 hover:text-black hover:bg-neutral-100 dark:text-zinc-300 dark:hover:text-white dark:hover:bg-white/5 transition-all duration-200"
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </div>
 
           {/* Right Action: Theme Toggle & CTA */}
@@ -85,6 +91,7 @@ export default function Navbar() {
 
             <a
               href="#contact"
+              onClick={(e) => handleSectionLinkClick(e, "contact")}
               className="relative inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-semibold text-black bg-brand-500 hover:bg-brand-400 transition-all duration-300 shadow-sm hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Free consultation</span>
@@ -117,21 +124,30 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="fixed inset-x-4 top-20 z-40 p-6 rounded-2xl bg-white/95 dark:bg-[#090e17]/95 border border-neutral-200 dark:border-white/15 backdrop-blur-2xl shadow-2xl flex flex-col gap-4 lg:hidden animate-in fade-in zoom-in-95 duration-200">
           <div className="flex flex-col gap-2">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2.5 rounded-xl text-sm font-medium text-neutral-800 dark:text-zinc-200 hover:text-brand-500 dark:hover:text-brand-400 hover:bg-neutral-100 dark:hover:bg-white/5 transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const sectionId = link.href.replace("/#", "");
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => {
+                    setMobileMenuOpen(false);
+                    handleSectionLinkClick(e, sectionId);
+                  }}
+                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-neutral-800 dark:text-zinc-200 hover:text-brand-500 dark:hover:text-brand-400 hover:bg-neutral-100 dark:hover:bg-white/5 transition-colors"
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </div>
           <div className="pt-3 border-t border-neutral-200 dark:border-white/10 flex flex-col gap-2">
             <a
               href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => {
+                setMobileMenuOpen(false);
+                handleSectionLinkClick(e, "contact");
+              }}
               className="w-full text-center py-3 rounded-full text-xs font-semibold text-black bg-brand-500 hover:bg-brand-400 transition-colors"
             >
               Book Free Consultation ↗

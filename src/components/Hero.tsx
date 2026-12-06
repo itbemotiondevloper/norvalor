@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Image from "next/image";
 import { ArrowUpRight, ChevronRight, CheckCircle2, ShieldCheck, Cpu } from "lucide-react";
+import { handleSectionLinkClick } from "@/lib/scroll";
 
 function HangingInteractiveVisual() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -143,7 +144,7 @@ function HangingInteractiveVisual() {
           className="absolute top-3 left-3.5 z-20 text-[10px] font-mono text-white/70 tracking-widest select-none pointer-events-none flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-2 py-0.5 rounded border border-white/10"
         >
           <span className="size-1.5 rounded-full bg-brand-500 animate-ping" />
-          <span>SPEC // TI-01</span>
+          <span>GS1 compliant</span>
         </div>
 
         <div
@@ -181,13 +182,8 @@ function HangingInteractiveVisual() {
               </span>
             </div>
             <span className="font-mono text-[10px] sm:text-xs text-brand-400 font-semibold">
-              ISO 15415 &middot; 4.0/A
+              ISO/IEC 29158 &middot; 4.0/A
             </span>
-          </div>
-
-          <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 px-1">
-            <span>Ti-6Al-4V ELI &middot; 17-4 PH SS</span>
-            <span>QMSR 820.30 &middot; MDR</span>
           </div>
         </div>
       </motion.div>
@@ -208,7 +204,7 @@ function HangingInteractiveVisual() {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen lg:h-screen lg:max-h-[960px] flex flex-col justify-between pt-24 sm:pt-28 pb-6 sm:pb-8 px-6 lg:px-12 bg-[#F5F7FA] dark:bg-[#06090e] border-b border-neutral-200 dark:border-white/[0.08] transition-colors duration-300 overflow-hidden">
+    <section className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-6 sm:pb-8 px-6 lg:px-12 bg-[#F5F7FA] dark:bg-[#06090e] border-b border-neutral-200 dark:border-white/[0.08] transition-colors duration-300 overflow-hidden">
       {/* Precision Blueprint Grid (Subtle Lines, zero blur glows) */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-grid-pattern opacity-40 dark:opacity-25" />
@@ -227,9 +223,9 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-3xl sm:text-5xl lg:text-[54px] xl:text-[58px] font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.12]"
+              className="font-display text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.12]"
             >
-              Class I medical device compliance.{" "}
+              Class I and Class Ir (reusable) medical device compliance.{" "}
               <span className="relative inline-block text-brand-500">
                 Low risk, not low effort.
               </span>
@@ -240,9 +236,9 @@ export default function Hero() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-[17px] text-neutral-600 dark:text-zinc-300 leading-relaxed max-w-xl font-normal"
+              className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-[17px] text-black dark:text-zinc-300 leading-relaxed max-w-2xl font-normal"
             >
-              Fixed-fee quality, regulatory and engineering support for surgical instrument makers, device startups and OEMs, built to grow with you from Class I into Class II and new markets.
+              Fixed-fee quality and regulatory engineering support for surgical instrument legal manufacturers, medical device startups and contract manufacturers, built to grow with you from Class I or Class Ir into higher Class and new global markets.
             </motion.p>
 
             {/* CTAs */}
@@ -254,6 +250,7 @@ export default function Hero() {
             >
               <a
                 href="#contact"
+                onClick={(e) => handleSectionLinkClick(e, "contact")}
                 className="group relative inline-flex items-center gap-2 px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold text-black bg-brand-500 hover:bg-brand-400 transition-all duration-300 shadow-sm hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>Book a free consultation</span>
@@ -262,6 +259,7 @@ export default function Hero() {
 
               <a
                 href="#check"
+                onClick={(e) => handleSectionLinkClick(e, "check")}
                 className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-full text-xs sm:text-sm font-medium text-neutral-800 dark:text-zinc-300 hover:text-black dark:hover:text-white bg-white dark:bg-white/[0.04] hover:bg-neutral-100 dark:hover:bg-white/[0.08] border border-neutral-200 dark:border-white/10 hover:border-brand-500/30 transition-all duration-300 shadow-sm"
               >
                 <span>Take readiness check</span>
@@ -274,16 +272,16 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.32 }}
-              className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] font-mono text-neutral-500 dark:text-zinc-400"
+              className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 text-sm sm:text-[15px] font-mono text-black dark:text-zinc-200"
             >
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
-                <ShieldCheck className="size-3 text-brand-500" /> FDA QMSR Ready
+              <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
+                <ShieldCheck className="size-4 text-brand-500 shrink-0" /> FDA QMSR Ready
               </span>
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
-                <CheckCircle2 className="size-3 text-brand-500" /> EU MDR 2017/745
+              <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
+                <CheckCircle2 className="size-4 text-brand-500 shrink-0" /> EU MDR 2017/745
               </span>
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
-                <Cpu className="size-3 text-brand-500" /> ISO 13485 &middot; ISO 9001
+              <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
+                <Cpu className="size-4 text-brand-500 shrink-0" /> ISO 13485 &middot; ISO 9001
               </span>
             </motion.div>
           </div>
@@ -300,49 +298,23 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bottom Compact 4-Stat Metric Strip (Fits comfortably within single screen height) */}
+      {/* Bottom Tagline Strip */}
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 max-w-7xl mx-auto w-full pt-4 sm:pt-5 border-t border-neutral-200 dark:border-white/[0.08]"
+        className="relative z-10 max-w-7xl mx-auto w-full pt-5 sm:pt-6 border-t border-neutral-200 dark:border-white/[0.08]"
       >
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-          <div className="flex flex-col p-3 sm:p-3.5 rounded-xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/[0.06] shadow-sm">
-            <span className="font-display text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white tracking-tight">
-              10+ years
-            </span>
-            <span className="text-[11px] sm:text-xs text-neutral-600 dark:text-zinc-400 mt-0.5 leading-snug">
-              in orthopedic &amp; surgical medtech
-            </span>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="size-2 rounded-full bg-brand-500 shrink-0" />
+            <p className="font-display text-base sm:text-lg font-medium tracking-tight text-black dark:text-zinc-200">
+              Your partner in quality, regulatory and growth
+            </p>
           </div>
-
-          <div className="flex flex-col p-3 sm:p-3.5 rounded-xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/[0.06] shadow-sm">
-            <span className="font-display text-lg sm:text-xl font-bold text-neutral-900 dark:text-white tracking-tight">
-              FDA QMSR &middot; MDR
-            </span>
-            <span className="text-[11px] sm:text-xs text-neutral-600 dark:text-zinc-400 mt-0.5 leading-snug">
-              2017/745, ISO 13485, ISO 9001
-            </span>
-          </div>
-
-          <div className="flex flex-col p-3 sm:p-3.5 rounded-xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/[0.06] shadow-sm">
-            <span className="font-display text-xl sm:text-2xl font-bold text-brand-600 dark:text-brand-400 tracking-tight">
-              Fixed-fee scopes
-            </span>
-            <span className="text-[11px] sm:text-xs text-neutral-600 dark:text-zinc-400 mt-0.5 leading-snug">
-              clear deliverables, no surprises
-            </span>
-          </div>
-
-          <div className="flex flex-col p-3 sm:p-3.5 rounded-xl bg-white dark:bg-white/[0.02] border border-neutral-200 dark:border-white/[0.06] shadow-sm">
-            <span className="font-display text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white tracking-tight">
-              Class I to II
-            </span>
-            <span className="text-[11px] sm:text-xs text-neutral-600 dark:text-zinc-400 mt-0.5 leading-snug">
-              a defined growth path
-            </span>
-          </div>
+          <span className="font-mono text-xs uppercase tracking-widest text-neutral-700 dark:text-zinc-400">
+            NORVALOR &middot; CLASS I &amp; CLASS Ir
+          </span>
         </div>
       </motion.div>
     </section>

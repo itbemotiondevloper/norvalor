@@ -4,15 +4,16 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { handleSectionLinkClick } from "@/lib/scroll";
 
 const QUESTIONS = [
   {
     id: "qms",
-    text: "A documented quality management system",
+    text: "QMS complying to ISO 13485 in place",
   },
   {
     id: "class",
-    text: "Device classification and intended use confirmed",
+    text: "Device classification and intended use documented",
   },
   {
     id: "mdr",
@@ -20,11 +21,11 @@ const QUESTIONS = [
   },
   {
     id: "udi",
-    text: "UDI assigned and direct marking validated (if reusable)",
+    text: "UDI is assigned and direct part marking process is validated",
   },
   {
-    id: "capa",
-    text: "CAPA, internal audit and supplier processes running",
+    id: "rep",
+    text: "EU REP and PRRC appointed",
   },
 ];
 
@@ -51,7 +52,7 @@ export default function ReadinessAudit() {
   };
 
   return (
-    <section id="check" className="relative py-28 md:py-36 bg-[#F5F7FA] dark:bg-[#06090e] border-b border-neutral-200 dark:border-white/[0.08] transition-colors duration-300 overflow-hidden">
+    <section id="check" className="relative py-24 md:py-32 bg-[#F5F7FA] dark:bg-[#06090e] border-b border-neutral-200 dark:border-white/[0.08] transition-colors duration-300 overflow-x-clip">
       <div id="readiness" className="absolute -top-20" />
 
       <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
@@ -59,11 +60,11 @@ export default function ReadinessAudit() {
           {/* Left Column: Heading & Result Verdict */}
           <div className="lg:col-span-5 lg:sticky lg:top-32">
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900 dark:text-white leading-tight">
-              Class I <span className="text-brand-500">readiness check</span>
+              EU MDR 2017/745 <span className="text-brand-500">readiness check</span>
             </h2>
 
-            <p className="mt-4 text-base sm:text-lg text-neutral-600 dark:text-zinc-400 font-normal leading-relaxed">
-              Tick what you already have in place. Takes two minutes.
+            <p className="mt-4 text-base sm:text-lg text-neutral-700 dark:text-zinc-400 font-normal leading-relaxed">
+              Tick what you already have in place. Takes one minute.
             </p>
 
             {/* Score & Verdict Card */}
@@ -106,7 +107,8 @@ export default function ReadinessAudit() {
 
                     <a
                       href="#contact"
-                      className="mt-5 w-full inline-flex items-center justify-center gap-2 py-3 rounded-full text-xs font-semibold text-black bg-brand-500 hover:bg-brand-400 transition-all duration-300 shadow-sm"
+                      onClick={(e) => handleSectionLinkClick(e, "contact")}
+                      className="mt-5 w-full inline-flex items-center justify-center gap-2 py-3 rounded-full text-xs font-semibold text-black bg-brand-500 hover:bg-brand-400 transition-all duration-300 shadow-sm cursor-pointer"
                     >
                       <span>Book a free consultation</span>
                       <ArrowUpRight className="size-4" />

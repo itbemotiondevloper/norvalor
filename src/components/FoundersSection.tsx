@@ -4,25 +4,26 @@ import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { handleSectionLinkClick } from "@/lib/scroll";
 
 const PILLARS = [
   {
     num: "01",
     tag: "SPECIALTY NICHE",
-    title: "Deliberate Class I focus",
+    title: "Deliberate Class I / Class Ir focus",
     subtitle:
       "An underserved niche handled as a dedicated specialty, not a scaled-down afterthought of higher-class work.",
-    points: ["Dedicated Class I focus", "Lean, audit-ready systems", "Fixed-fee scope"],
+    points: ["Dedicated Class I / Ir focus", "Lean, audit-ready systems", "Fixed-fee scope"],
     detail: "Focused specialty · Not a scaled-down afterthought",
   },
   {
     num: "02",
-    tag: "ZERO HANDOFFS",
-    title: "Quality, regulatory & engineering together",
+    tag: "STRATEGIC INTEGRATION",
+    title: "Quality and regulatory strategic integration",
     subtitle:
-      "Fewer handoffs. The same team understands the regulatory standard and the machine shop floor.",
-    points: ["Zero consultant handoffs", "Standard connected to machines", "Direct validation"],
-    detail: "The standard connected directly to the machine",
+      "We seamlessly integrate quality and regulatory strategies with your business objectives, our risk-based approach ensures compliance while enhancing operational efficiency.",
+    points: ["Practical Solutions", "Drive growth", "Strengthen compliance"],
+    detail: "Risk-based alignment driving operational efficiency",
   },
   {
     num: "03",
@@ -74,6 +75,7 @@ export default function FoundersSection() {
     <section
       id="why"
       ref={containerRef}
+      style={{ overflowAnchor: "none" }}
       className="relative h-[260vh] bg-[#F5F7FA] dark:bg-[#06090e] transition-colors duration-300"
     >
       {/* Sticky Viewport Container */}
@@ -90,11 +92,11 @@ export default function FoundersSection() {
               </div>
 
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
-                Why Norvalor.
+                Why NORVALOR.
               </h2>
 
               <p className="mt-3 text-sm sm:text-base text-neutral-600 dark:text-zinc-400 font-normal leading-relaxed max-w-md">
-                A focused alternative to large generalist consulting firms. Scroll to step through our core pillars.
+                A focused alternative to large generalist consulting firms. Scroll to explore our core benefits.
               </p>
 
               {/* Circular Progress Gauge with Smooth Rotation & Fill */}
@@ -173,9 +175,11 @@ export default function FoundersSection() {
                     {/* Active Left Indicator Bar */}
                     {isActive && (
                       <motion.div
-                        layoutId="whyScrollActiveBar"
+                        initial={{ opacity: 0, scaleY: 0.4 }}
+                        animate={{ opacity: 1, scaleY: 1 }}
+                        exit={{ opacity: 0, scaleY: 0.4 }}
                         className="absolute -left-3 sm:-left-4 top-5 bottom-5 w-1 bg-brand-500 rounded-full"
-                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                       />
                     )}
 
@@ -190,7 +194,7 @@ export default function FoundersSection() {
                               : "text-neutral-400 dark:text-zinc-600"
                           )}
                         >
-                          STEP {pillar.num}
+                          BENEFIT {pillar.num}
                         </span>
                         <span className="text-neutral-300 dark:text-zinc-700">&middot;</span>
                         <span className="text-[10px] font-mono tracking-wider text-neutral-500 dark:text-zinc-400 uppercase">
@@ -247,11 +251,12 @@ export default function FoundersSection() {
           <div className="pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-neutral-200 dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-neutral-500 dark:text-zinc-400">
             <div className="flex items-center gap-2">
               <span className="size-1.5 rounded-full bg-brand-500" />
-              <span>Scroll down to advance through all three pillars</span>
+              <span>Scroll down to explore all three benefits</span>
             </div>
 
             <a
               href="#contact"
+              onClick={(e) => handleSectionLinkClick(e, "contact")}
               className="group inline-flex items-center gap-1.5 text-brand-600 dark:text-brand-400 hover:text-brand-500 font-semibold transition-colors"
             >
               <span>Book a free consultation</span>

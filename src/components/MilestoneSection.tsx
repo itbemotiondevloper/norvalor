@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { AlertCircle, ArrowUpRight } from "lucide-react";
+import { handleSectionLinkClick } from "@/lib/scroll";
 
 export default function MilestoneSection() {
   return (
@@ -42,6 +43,7 @@ export default function MilestoneSection() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="#contact"
+                  onClick={(e) => handleSectionLinkClick(e, "contact")}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-black bg-brand-500 hover:bg-brand-400 transition-all duration-300 shadow-sm hover:scale-[1.02]"
                 >
                   <span>Talk to us early</span>

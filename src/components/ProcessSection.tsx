@@ -8,7 +8,7 @@ const STEPS = [
     num: "01",
     label: "PHASE",
     title: "Assess & gap review",
-    desc: "Comprehensive gap review against FDA QMSR, EU MDR 2017/745 and your customers' quality requirements.",
+    desc: "Comprehensive gap review against FDA QMSR, ISO 13485, ISO 9001, EU MDR 2017/745 and your customers' quality requirements.",
     graphicType: "lines",
     colSpan: "lg:col-span-6",
   },
@@ -16,15 +16,15 @@ const STEPS = [
     num: "02",
     label: "PHASE",
     title: "Quality system build",
-    desc: "Audit-ready ISO 13485 / 9001 quality systems, technical documentation files and standard operating procedures.",
+    desc: "Audit-ready quality systems, technical documentation files and standard operating procedures.",
     graphicType: "dots",
     colSpan: "lg:col-span-6",
   },
   {
     num: "03",
     label: "PHASE",
-    title: "Shop-floor validation",
-    desc: "2D Data Matrix laser marking, Grade A readability verification and IQ/OQ/PQ process validation.",
+    title: "Verification and Validation",
+    desc: "Verification and validation of your product and process, fully documented and traceable.",
     graphicType: "network",
     colSpan: "lg:col-span-4",
   },
@@ -32,7 +32,7 @@ const STEPS = [
     num: "04",
     label: "PHASE",
     title: "Risk & supplier controls",
-    desc: "ISO 14971 risk management files, manufacturing engineering and supplier qualification for big medtech.",
+    desc: "ISO 14971 risk management files, operations, engineering and supplier qualification for big medtech.",
     graphicType: "bars",
     colSpan: "lg:col-span-4",
   },
@@ -40,7 +40,7 @@ const STEPS = [
     num: "05",
     label: "PHASE",
     title: "Sustain & grow",
-    desc: "Retainer support, periodic safety updates and a defined growth path into Class II and new markets.",
+    desc: "Retainer support, periodic post market surveillance updates and defined growth path into higher class products and new global market.",
     graphicType: "document",
     colSpan: "lg:col-span-4",
   },
@@ -53,7 +53,7 @@ export default function ProcessSection() {
       className="relative min-h-screen lg:h-screen lg:max-h-[960px] flex flex-col justify-center py-14 sm:py-16 lg:py-6 bg-[#F5F7FA] dark:bg-[#06090e] border-b border-neutral-200 dark:border-white/[0.08] transition-colors duration-300 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10 w-full">
-        {/* Section Header with BeMotion Squiggle Wave */}
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -62,33 +62,17 @@ export default function ProcessSection() {
           className="mb-6 sm:mb-8 lg:mb-7"
         >
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white leading-tight">
-            How an engagement{" "}
-            <span className="relative inline-block text-neutral-900 dark:text-white">
-              works.
-              <svg
-                className="absolute -bottom-1.5 sm:-bottom-2 left-0 w-full h-2.5 text-brand-500"
-                viewBox="0 0 160 12"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M2 7C14 2 26 2 38 7C50 12 62 12 74 7C86 2 98 2 110 7C122 12 134 12 146 7C152 4.5 156 3 158 3"
-                  stroke="#FF9933"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            How an engagement works.
           </h2>
 
-          <div className="flex items-center gap-2 mt-2.5 sm:mt-3 text-xs sm:text-sm md:text-base text-neutral-600 dark:text-zinc-300 font-normal">
+          <div className="flex items-center gap-2 mt-2.5 sm:mt-3 text-xs sm:text-sm md:text-base text-neutral-700 dark:text-zinc-300 font-normal">
             <span className="text-brand-500 font-mono text-base">↳</span>
             <span>One partner from first assessment to ongoing compliance.</span>
           </div>
         </motion.div>
 
         {/* 5-Card Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-4.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4">
           {STEPS.map((step, idx) => (
             <motion.div
               key={step.num}
@@ -96,16 +80,16 @@ export default function ProcessSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-30px" }}
               transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className={`group relative p-5 sm:p-6 lg:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#090e17] border border-neutral-200 dark:border-white/[0.08] hover:border-brand-500/40 transition-all duration-300 shadow-sm hover:shadow-md dark:shadow-none hover:-translate-y-1 flex flex-col justify-between min-h-[175px] sm:min-h-[195px] lg:min-h-[185px] overflow-hidden ${step.colSpan}`}
+              className={`group relative p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#090e17] border border-neutral-200 dark:border-white/[0.08] hover:border-brand-500/40 transition-all duration-300 shadow-sm hover:shadow-md dark:shadow-none hover:-translate-y-1 flex flex-col justify-between min-h-[175px] sm:min-h-[195px] lg:min-h-[185px] overflow-hidden ${step.colSpan}`}
             >
               <div>
                 {/* Top Row: Phase Tag & Circular Checkmark Badge */}
-                <div className="flex items-center justify-between mb-3 sm:mb-4">
+                <div className="flex items-center justify-between mb-3 sm:mb-3.5">
                   <span className="font-mono text-[10px] sm:text-xs font-semibold tracking-widest text-neutral-500 dark:text-zinc-400 group-hover:text-brand-500 transition-colors uppercase">
                     {step.num} &middot; {step.label}
                   </span>
 
-                  <div className="size-6 sm:size-6.5 rounded-full border border-neutral-200 dark:border-white/10 group-hover:border-brand-500/40 bg-neutral-50 dark:bg-white/[0.03] group-hover:bg-brand-500/10 flex items-center justify-center text-neutral-500 dark:text-zinc-400 group-hover:text-brand-500 transition-all duration-300">
+                  <div className="size-6 rounded-full border border-neutral-200 dark:border-white/10 group-hover:border-brand-500/40 bg-neutral-50 dark:bg-white/[0.03] group-hover:bg-brand-500/10 flex items-center justify-center text-neutral-500 dark:text-zinc-400 group-hover:text-brand-500 transition-all duration-300">
                     <Check className="size-3 stroke-[2.5]" />
                   </div>
                 </div>
@@ -116,13 +100,13 @@ export default function ProcessSection() {
                 </h3>
 
                 {/* Description */}
-                <p className="mt-1.5 sm:mt-2 text-xs sm:text-[13px] text-neutral-600 dark:text-zinc-400 font-normal leading-relaxed max-w-sm">
+                <p className="mt-1.5 sm:mt-2 text-sm sm:text-[15px] text-neutral-700 dark:text-zinc-300 font-normal leading-relaxed">
                   {step.desc}
                 </p>
               </div>
 
               {/* Geometric Shapes in Bottom Right */}
-              <div className="mt-3 pt-2 flex justify-end items-end select-none pointer-events-none">
+              <div className="mt-2.5 pt-1.5 flex justify-end items-end select-none pointer-events-none">
                 {step.graphicType === "lines" && (
                   <div className="flex flex-col gap-1.5 opacity-40 group-hover:opacity-90 transition-opacity duration-300">
                     <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-brand-500/80 to-brand-500/20 rounded-full" />

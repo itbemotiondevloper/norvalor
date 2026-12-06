@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { handleSectionLinkClick } from "@/lib/scroll";
 
 const TIERS = [
   {
@@ -72,6 +73,7 @@ export default function PricingSection() {
               <div className="mt-8 pt-6 border-t border-neutral-100 dark:border-white/[0.06]">
                 <a
                   href="#contact"
+                  onClick={(e) => handleSectionLinkClick(e, "contact")}
                   className={`w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${tier.popular
                       ? "bg-brand-500 hover:bg-brand-400 text-black shadow-sm hover:scale-[1.02]"
                       : "bg-neutral-100 hover:bg-neutral-200 dark:bg-white/[0.05] dark:hover:bg-white/10 text-neutral-900 dark:text-white border border-neutral-200 dark:border-white/10"
