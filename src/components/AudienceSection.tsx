@@ -35,22 +35,20 @@ export default function AudienceSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* LEFT COLUMN: Title & Positioning */}
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="font-mono text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-widest">
-                WHO WE SERVE
-              </span>
-            </div>
-
             <h2 className="font-display text-4xl sm:text-5xl md:text-[52px] font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.1]">
               Who We Serve.
             </h2>
 
-            <p className="mt-5 font-display text-xl sm:text-2xl font-semibold text-neutral-800 dark:text-zinc-100 leading-snug">
-              Built for teams that need expert help, fast
+            <p className="mt-5 font-display text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white leading-snug">
+              Your Challenges. Our Expertise.
+            </p>
+
+            <p className="mt-2 text-base sm:text-lg font-semibold text-neutral-800 dark:text-zinc-100 leading-snug">
+              Expert support for businesses at every stage.
             </p>
 
             <p className="mt-3 text-base sm:text-lg text-neutral-700 dark:text-zinc-300 font-normal leading-relaxed max-w-md">
-              From your first product to an established production line, we meet you where you are.
+              From early-stage development to established production environments, we deliver practical expertise when it matters most.
             </p>
 
             <div className="mt-7">

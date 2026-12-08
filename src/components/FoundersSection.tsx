@@ -87,10 +87,6 @@ export default function FoundersSection() {
             
             {/* Left Column: Title, Subtitle, and Circular Radial Gauge */}
             <div className="lg:col-span-5 flex flex-col items-start">
-              <div className="text-[11px] font-mono tracking-widest text-brand-600 dark:text-brand-400 uppercase mb-3">
-                // THE NORVALOR ADVANTAGE
-              </div>
-
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
                 Why NORVALOR.
               </h2>
