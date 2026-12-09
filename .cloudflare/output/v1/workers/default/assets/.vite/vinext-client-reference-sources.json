@@ -1,0 +1,10 @@
+{
+  "src/app/admin/enquiries/page.tsx": "_next/static/chunks/3_Y59unN.js",
+  "src/app/admin/seo/page.tsx": "_next/static/chunks/C5-gh_Hv.js",
+  "src/app/admin/login/page.tsx": "_next/static/chunks/CDIGtMkl.js",
+  "node_modules/vinext/dist/shims/layout-segment-context.js": "_next/static/chunks/CG64KhXX.js",
+  "src/app/admin/layout.tsx": "_next/static/chunks/Daznnd37.js",
+  "node_modules/vinext/dist/shims/link.js": "_next/static/chunks/Nl3lSuaE.js",
+  "src/app/admin/page.tsx": "_next/static/chunks/kZ3Kv3s0.js",
+  "src/app/admin/content/page.tsx": "_next/static/chunks/vVNxIKZU.js"
+}
