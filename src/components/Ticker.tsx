@@ -1,16 +1,10 @@
 "use client";
 
-const TICKER_ITEMS = [
-  "FDA QMSR 21 CFR",
-  "IQ / OQ / PQ process validation",
-  "EU technical documentation",
-  "ISO 13485",
-  "ISO 9001",
-  "EU MDR 2017/745",
-];
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 export default function Ticker() {
-  const repeatedItems = [...TICKER_ITEMS, ...TICKER_ITEMS];
+  const { ticker } = useSiteContent();
+  const repeatedItems = [...ticker.items, ...ticker.items];
 
   return (
     <div className="relative py-4 overflow-hidden bg-white dark:bg-[#070b12] border-y border-neutral-200 dark:border-white/[0.08] transition-colors duration-300">

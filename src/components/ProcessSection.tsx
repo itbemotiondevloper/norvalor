@@ -2,51 +2,12 @@
 
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-
-const STEPS = [
-  {
-    num: "01",
-    label: "PHASE",
-    title: "Assess & gap review",
-    desc: "Comprehensive gap review against FDA QMSR, ISO 13485, ISO 9001, EU MDR 2017/745 and your customers' quality requirements.",
-    graphicType: "lines",
-    colSpan: "lg:col-span-6",
-  },
-  {
-    num: "02",
-    label: "PHASE",
-    title: "Quality system build",
-    desc: "Audit-ready quality systems, technical documentation files and standard operating procedures.",
-    graphicType: "dots",
-    colSpan: "lg:col-span-6",
-  },
-  {
-    num: "03",
-    label: "PHASE",
-    title: "Verification and Validation",
-    desc: "Verification and validation of your product and process, fully documented and traceable.",
-    graphicType: "network",
-    colSpan: "lg:col-span-4",
-  },
-  {
-    num: "04",
-    label: "PHASE",
-    title: "Risk & supplier controls",
-    desc: "ISO 14971 risk management files, operations, engineering and supplier qualification for big medtech.",
-    graphicType: "bars",
-    colSpan: "lg:col-span-4",
-  },
-  {
-    num: "05",
-    label: "PHASE",
-    title: "Sustain & grow",
-    desc: "Retainer support, periodic post market surveillance updates and defined growth path into higher class products and new global market.",
-    graphicType: "document",
-    colSpan: "lg:col-span-4",
-  },
-];
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 export default function ProcessSection() {
+  const { process } = useSiteContent();
+  const STEPS = process.steps;
+
   return (
     <section
       id="process"
@@ -62,12 +23,12 @@ export default function ProcessSection() {
           className="mb-6 sm:mb-8 lg:mb-7"
         >
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white leading-tight">
-            How an engagement works.
+            {process.title}
           </h2>
 
           <div className="flex items-center gap-2 mt-2.5 sm:mt-3 text-xs sm:text-sm md:text-base text-neutral-700 dark:text-zinc-300 font-normal">
             <span className="text-brand-500 font-mono text-base">↳</span>
-            <span>One partner from first assessment to ongoing compliance.</span>
+            <span>{process.subtitle}</span>
           </div>
         </motion.div>
 

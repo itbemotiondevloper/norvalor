@@ -3,29 +3,12 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { handleSectionLinkClick } from "@/lib/scroll";
-
-const TIERS = [
-  {
-    name: "Scoped projects",
-    type: "Fixed fee",
-    desc: "Defined deliverables and a set price for quality systems, technical files and validations.",
-    popular: true,
-  },
-  {
-    name: "Monthly support",
-    type: "Retainer",
-    desc: "Ongoing quality and regulatory coverage with a set number of hours each month.",
-    popular: false,
-  },
-  {
-    name: "On-demand consulting",
-    type: "Hourly",
-    desc: "Expert help for reviews, questions and urgent needs.",
-    popular: false,
-  },
-];
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 export default function PricingSection() {
+  const { pricing } = useSiteContent();
+  const TIERS = pricing.tiers;
+
   return (
     <section id="pricing" className="relative py-28 md:py-36 bg-[#F5F7FA] dark:bg-[#080d14] border-b border-neutral-200 dark:border-white/[0.08] transition-colors duration-300 overflow-hidden">
       <div id="engage" className="absolute -top-20" />
@@ -33,10 +16,10 @@ export default function PricingSection() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900 dark:text-white">
-            Pricing you can plan around
+            {pricing.title}
           </h2>
           <p className="mt-4 text-base sm:text-lg text-neutral-600 dark:text-zinc-400 font-normal leading-relaxed">
-            Three ways to work with us. Scope and fees are agreed up front, in writing.
+            {pricing.subtitle}
           </p>
         </div>
 

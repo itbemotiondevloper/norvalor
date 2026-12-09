@@ -3,9 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Send, CheckCircle2 } from "lucide-react";
+import { submitEnquiry } from "@/lib/enquiries";
+import { isFirebaseConfigured } from "@/lib/firebase";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 export default function Footer() {
+  const { footer } = useSiteContent();
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -13,16 +19,28 @@ export default function Footer() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      const subject = encodeURIComponent(`Consultation Request: ${formData.company || formData.name}`);
-      const body = encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company}\n\nProject Scope / Notes:\n${formData.message}`
-      );
-      window.location.href = `mailto:info@norvalor.com?subject=${subject}&body=${body}`;
-    }, 600);
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      if (isFirebaseConfigured) {
+        await submitEnquiry(formData);
+        setSubmitted(true);
+      } else {
+        setSubmitted(true);
+        const subject = encodeURIComponent(`Consultation Request: ${formData.company || formData.name}`);
+        const body = encodeURIComponent(
+          `Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company}\n\nProject Scope / Notes:\n${formData.message}`
+        );
+        window.location.href = `mailto:${footer.email}?subject=${subject}&body=${body}`;
+      }
+    } catch (err) {
+      console.error("Failed to submit enquiry:", err);
+      setSubmitError("Could not send brief right now. Please email us directly.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const scrollToTop = () => {
@@ -164,11 +182,16 @@ export default function Footer() {
                     />
                   </div>
 
+                  {submitError && (
+                    <p className="text-xs text-red-400 font-mono">{submitError}</p>
+                  )}
+
                   <button
                     type="submit"
-                    className="mt-2 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-black bg-brand-500 hover:bg-brand-400 transition-all duration-300 shadow-sm hover:scale-[1.01]"
+                    disabled={submitting}
+                    className="mt-2 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-black bg-brand-500 hover:bg-brand-400 disabled:opacity-60 transition-all duration-300 shadow-sm hover:scale-[1.01]"
                   >
-                    <span>Request Scoped Consultation</span>
+                    <span>{submitting ? "Sending..." : "Request Scoped Consultation"}</span>
                     <Send className="size-3.5" />
                   </button>
                 </form>

@@ -5,6 +5,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Image from "next/image";
 import { ArrowUpRight, ChevronRight, CheckCircle2, ShieldCheck, Cpu } from "lucide-react";
 import { handleSectionLinkClick } from "@/lib/scroll";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 function HangingInteractiveVisual() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -203,6 +204,8 @@ function HangingInteractiveVisual() {
 }
 
 export default function Hero() {
+  const { hero } = useSiteContent();
+
   return (
     <section className="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-6 sm:pb-8 px-6 lg:px-12 bg-[#F5F7FA] dark:bg-[#06090e] border-b border-neutral-200 dark:border-white/[0.08] transition-colors duration-300 overflow-hidden">
       {/* Precision Blueprint Grid (Subtle Lines, zero blur glows) */}
@@ -225,9 +228,9 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="font-display text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.12]"
             >
-              Class I and Class Ir (reusable) medical device compliance.{" "}
+              {hero.headlineMain}{" "}
               <span className="relative inline-block text-brand-500">
-                Low risk, not low effort.
+                {hero.headlineAccent}
               </span>
             </motion.h1>
 
@@ -238,7 +241,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
               className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-[17px] text-black dark:text-zinc-300 leading-relaxed max-w-2xl font-normal"
             >
-              Fixed-fee quality and regulatory engineering support for surgical instrument legal manufacturers, medical device startups and contract manufacturers, built to grow with you from Class I or Class Ir into higher Class and new global markets.
+              {hero.subtitle}
             </motion.p>
 
             {/* CTAs */}
@@ -253,7 +256,7 @@ export default function Hero() {
                 onClick={(e) => handleSectionLinkClick(e, "contact")}
                 className="group relative inline-flex items-center gap-2 px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold text-black bg-brand-500 hover:bg-brand-400 transition-all duration-300 shadow-sm hover:scale-[1.02] active:scale-[0.98]"
               >
-                <span>Book a free consultation</span>
+                <span>{hero.primaryCta}</span>
                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
 
@@ -262,7 +265,7 @@ export default function Hero() {
                 onClick={(e) => handleSectionLinkClick(e, "check")}
                 className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-full text-xs sm:text-sm font-medium text-neutral-800 dark:text-zinc-300 hover:text-black dark:hover:text-white bg-white dark:bg-white/[0.04] hover:bg-neutral-100 dark:hover:bg-white/[0.08] border border-neutral-200 dark:border-white/10 hover:border-brand-500/30 transition-all duration-300 shadow-sm"
               >
-                <span>Take readiness check</span>
+                <span>{hero.secondaryCta}</span>
                 <ChevronRight className="size-3.5 text-neutral-400 dark:text-zinc-500" />
               </a>
             </motion.div>
@@ -274,15 +277,21 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.32 }}
               className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 text-sm sm:text-[15px] font-mono text-black dark:text-zinc-200"
             >
-              <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
-                <ShieldCheck className="size-4 text-brand-500 shrink-0" /> FDA QMSR Ready
-              </span>
-              <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
-                <CheckCircle2 className="size-4 text-brand-500 shrink-0" /> EU MDR 2017/745
-              </span>
-              <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
-                <Cpu className="size-4 text-brand-500 shrink-0" /> ISO 13485 &middot; ISO 9001
-              </span>
+              {hero.badges[0] && (
+                <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
+                  <ShieldCheck className="size-4 text-brand-500 shrink-0" /> {hero.badges[0]}
+                </span>
+              )}
+              {hero.badges[1] && (
+                <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
+                  <CheckCircle2 className="size-4 text-brand-500 shrink-0" /> {hero.badges[1]}
+                </span>
+              )}
+              {hero.badges[2] && (
+                <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
+                  <Cpu className="size-4 text-brand-500 shrink-0" /> {hero.badges[2]}
+                </span>
+              )}
             </motion.div>
           </div>
 
@@ -309,11 +318,11 @@ export default function Hero() {
           <div className="flex items-center gap-3">
             <span className="size-2 rounded-full bg-brand-500 shrink-0" />
             <p className="font-display text-base sm:text-lg font-medium tracking-tight text-black dark:text-zinc-200">
-              Your partner in quality, regulatory and growth
+              {hero.tagline}
             </p>
           </div>
           <span className="font-mono text-xs uppercase tracking-widest text-neutral-700 dark:text-zinc-400">
-            NORVALOR &middot; CLASS I &amp; CLASS Ir
+            {hero.taglineRight}
           </span>
         </div>
       </motion.div>

@@ -3,29 +3,17 @@
 import { ArrowUpRight, Wrench, Flag, Box } from "lucide-react";
 import { motion } from "framer-motion";
 import { handleSectionLinkClick } from "@/lib/scroll";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
-const AUDIENCES = [
-  {
-    id: "legal-manufacturers",
-    icon: Wrench,
-    title: "Surgical instrument legal manufacturers",
-    desc: "Quality, regulatory, operations and engineering support for Class I, Class Ir and higher products",
-  },
-  {
-    id: "startups-smb",
-    icon: Flag,
-    title: "Medical device startups and Small Business",
-    desc: "A structured path to establish your quality and regulatory foundations without unnecessary complexity.",
-  },
-  {
-    id: "oems-contract",
-    icon: Box,
-    title: "OEMs and contract manufacturers",
-    desc: "Project-based or ongoing support for process, supplier, documentation, and the strict requirements of large medtech customers.",
-  },
-];
+const ICONS = [Wrench, Flag, Box];
 
 export default function AudienceSection() {
+  const { audience } = useSiteContent();
+  const AUDIENCES = audience.cards.map((card, i) => ({
+    ...card,
+    icon: ICONS[i % ICONS.length],
+  }));
+
   return (
     <section
       id="who"
@@ -36,19 +24,19 @@ export default function AudienceSection() {
           {/* LEFT COLUMN: Title & Positioning */}
           <div className="lg:col-span-5">
             <h2 className="font-display text-4xl sm:text-5xl md:text-[52px] font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.1]">
-              Who We Serve.
+              {audience.title}
             </h2>
 
             <p className="mt-5 font-display text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white leading-snug">
-              Your Challenges. Our Expertise.
+              {audience.heading}
             </p>
 
             <p className="mt-2 text-base sm:text-lg font-semibold text-neutral-800 dark:text-zinc-100 leading-snug">
-              Expert support for businesses at every stage.
+              {audience.subheading}
             </p>
 
             <p className="mt-3 text-base sm:text-lg text-neutral-700 dark:text-zinc-300 font-normal leading-relaxed max-w-md">
-              From early-stage development to established production environments, we deliver practical expertise when it matters most.
+              {audience.body}
             </p>
 
             <div className="mt-7">
@@ -57,7 +45,7 @@ export default function AudienceSection() {
                 onClick={(e) => handleSectionLinkClick(e, "contact")}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-black bg-brand-500 hover:bg-brand-400 transition-all duration-300 shadow-sm hover:scale-[1.02]"
               >
-                <span>Talk to our team</span>
+                <span>{audience.cta}</span>
                 <ArrowUpRight className="size-4" />
               </a>
             </div>

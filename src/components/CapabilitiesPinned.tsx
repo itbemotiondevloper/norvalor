@@ -5,71 +5,11 @@ import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-mot
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { handleSectionLinkClick } from "@/lib/scroll";
-
-const SERVICES = [
-  {
-    id: "regulatory-consulting",
-    number: "01",
-    tag: "REGULATORY · CONSULTING",
-    title: "Regulatory Consulting",
-    points: [
-      "Internal audit conduct and support",
-      "Gap assessments",
-      "Audit preparation",
-      "Remediation planning",
-      "Product registration in the US, EU, Australia, and other countries globally",
-      "Facility registration",
-      "Act as PRRC — Person Responsible for Regulatory Compliance",
-    ],
-    scope: "Global QA/RA Advisory",
-  },
-  {
-    id: "regulatory-engineering",
-    number: "02",
-    tag: "REGULATORY · ENGINEERING",
-    title: "Regulatory Engineering",
-    points: [
-      "FDA, ISO, and EU MDR pathway planning",
-      "Technical documentation build and upkeep",
-      "Class I / Ir foundation with a Class II roadmap",
-      "EUDAMED, GUDID, GS1, and other database management",
-      "2D Data Matrix marking and validation",
-      "Maintain GSPR — General Safety and Performance Requirements",
-      "Ensure new and modified products meet applicable standards",
-    ],
-    scope: "Technical Files & UDI",
-  },
-  {
-    id: "quality-consulting",
-    number: "03",
-    tag: "QUALITY · CONSULTING",
-    title: "Quality Consulting",
-    points: [
-      "QMS build and implement",
-      "Act as Management Representative of the company",
-      "Risk assessment and implementation",
-      "Conduct audits at supplier site",
-    ],
-    scope: "QMS & Supplier Audits",
-  },
-  {
-    id: "quality-engineering",
-    number: "04",
-    tag: "QUALITY · ENGINEERING",
-    title: "Quality Engineering",
-    points: [
-      "QMS maintenance and improvement",
-      "CAPA, complaint handling, and nonconformance support",
-      "Supplier and manufacturing quality",
-      "Quality planning and documentation",
-      "Early quality input into the design phase",
-      "Process validations",
-    ],
-    scope: "IQ / OQ / PQ & CAPA",
-  },
-];
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 export default function CapabilitiesPinned() {
+  const { capabilities } = useSiteContent();
+  const SERVICES = capabilities.items;
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);

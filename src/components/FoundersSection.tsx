@@ -5,38 +5,11 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { handleSectionLinkClick } from "@/lib/scroll";
-
-const PILLARS = [
-  {
-    num: "01",
-    tag: "SPECIALTY NICHE",
-    title: "Deliberate Class I / Class Ir focus",
-    subtitle:
-      "An underserved niche handled as a dedicated specialty, not a scaled-down afterthought of higher-class work.",
-    points: ["Dedicated Class I / Ir focus", "Lean, audit-ready systems", "Fixed-fee scope"],
-    detail: "Focused specialty · Not a scaled-down afterthought",
-  },
-  {
-    num: "02",
-    tag: "STRATEGIC INTEGRATION",
-    title: "Quality and regulatory strategic integration",
-    subtitle:
-      "We seamlessly integrate quality and regulatory strategies with your business objectives, our risk-based approach ensures compliance while enhancing operational efficiency.",
-    points: ["Practical Solutions", "Drive growth", "Strengthen compliance"],
-    detail: "Risk-based alignment driving operational efficiency",
-  },
-  {
-    num: "03",
-    tag: "DIRECT ENGAGEMENT",
-    title: "Hands-on, senior-led",
-    subtitle:
-      "10+ years across leading orthopedic and surgical medtech. B.S. Mechanical Engineering, M.S. Industrial Engineering.",
-    points: ["Direct founder lead", "B.S. ME & M.S. IE credentials", "Zero delegate handoffs"],
-    detail: "Direct senior leadership · Zero junior delegate handoffs",
-  },
-];
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 export default function FoundersSection() {
+  const { whyNorvalor } = useSiteContent();
+  const PILLARS = whyNorvalor.benefits;
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
 
@@ -88,11 +61,11 @@ export default function FoundersSection() {
             {/* Left Column: Title, Subtitle, and Circular Radial Gauge */}
             <div className="lg:col-span-5 flex flex-col items-start">
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
-                Why NORVALOR.
+                {whyNorvalor.title}
               </h2>
 
               <p className="mt-3 text-sm sm:text-base text-neutral-600 dark:text-zinc-400 font-normal leading-relaxed max-w-md">
-                A focused alternative to large generalist consulting firms. Scroll to explore our core benefits.
+                {whyNorvalor.subtitle}
               </p>
 
               {/* Circular Progress Gauge with Smooth Rotation & Fill */}
@@ -142,13 +115,13 @@ export default function FoundersSection() {
                 {/* Founder Credential Capsule */}
                 <div className="flex flex-col gap-1 text-xs font-mono">
                   <span className="text-neutral-900 dark:text-white font-medium">
-                    10+ Years in MedTech
+                    {whyNorvalor.experienceLabel}
                   </span>
                   <span className="text-neutral-500 dark:text-zinc-400">
-                    B.S. ME &middot; M.S. IE
+                    {whyNorvalor.credentialsLabel}
                   </span>
                   <span className="text-[11px] text-brand-600 dark:text-brand-400 mt-1">
-                    Founder direct lead
+                    {whyNorvalor.leadLabel}
                   </span>
                 </div>
               </div>

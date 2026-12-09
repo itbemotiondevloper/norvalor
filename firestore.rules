@@ -1,0 +1,90 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // Helper Functions
+    // =========================================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidTimestampOrString(val) {
+      return val is timestamp || (val is string && val.size() > 0 && val.size() <= 64);
+    }
+
+    // =========================================================================
+    // Domain Validators
+    // =========================================================================
+
+    function isValidEnquiryCreate(data) {
+      return data.keys().hasAll(['name', 'email', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'email', 'company', 'message', 'status', 'createdAt'])
+        && isNonEmptyString(data.name, 120)
+        && isNonEmptyString(data.email, 160)
+        && isOptionalString(data, 'company', 160)
+        && data.message is string
+        && data.message.size() <= 4000
+        && data.status == 'new'
+        && isValidTimestampOrString(data.createdAt);
+    }
+
+    function isValidEnquiryUpdate(data, existing) {
+      return data.keys().hasAll(['name', 'email', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'email', 'company', 'message', 'status', 'createdAt'])
+        && isNonEmptyString(data.name, 120)
+        && isNonEmptyString(data.email, 160)
+        && isOptionalString(data, 'company', 160)
+        && data.message is string
+        && data.message.size() <= 4000
+        && data.status in ['new', 'in_progress', 'resolved', 'archived']
+        && data.createdAt == existing.createdAt;
+    }
+
+    // =========================================================================
+    // Collection Rules
+    // =========================================================================
+
+    // Publicly readable site content; authenticated admin write
+    match /site_content/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // Publicly readable SEO metadata; authenticated admin write
+    match /seo_pages/{pageId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /seo_settings/{docId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // Public enquiry submission with strict validation; authenticated admin manage
+    match /enquiries/{enquiryId} {
+      allow create: if isValidEnquiryCreate(request.resource.data);
+      allow read, delete: if isSignedIn();
+      allow update: if isSignedIn() && isValidEnquiryUpdate(request.resource.data, resource.data);
+    }
+
+    // =========================================================================
+    // Default Deny-All Fallback
+    // =========================================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

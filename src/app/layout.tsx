@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { SiteContentProvider } from "@/components/SiteContentProvider";
 
 export const metadata: Metadata = {
   title: "NORVALOR -- Regulatory & Quality",
@@ -45,7 +46,9 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans bg-[#F5F7FA] text-[#121212] dark:bg-[#06090e] dark:text-[#f1f4f9] antialiased transition-colors duration-300 selection:bg-brand-500/30 selection:text-brand-300">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SiteContentProvider>{children}</SiteContentProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
