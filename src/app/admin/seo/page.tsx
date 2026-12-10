@@ -405,6 +405,19 @@ export default function AdminSeoPage() {
             />
           </div>
 
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
+              llm.txt Content
+            </label>
+            <textarea
+              rows={6}
+              value={settings.llmTxt ?? ""}
+              onChange={(e) => setSettings({ ...settings, llmTxt: e.target.value })}
+              placeholder="Leave empty to auto-generate from site content, or enter custom /llm.txt content..."
+              className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs font-mono text-zinc-200 focus:outline-none focus:border-brand-500 placeholder:text-zinc-600"
+            />
+          </div>
+
           <div className="flex items-center justify-between pt-2">
             <label className="flex items-center gap-2.5 text-sm text-zinc-300 cursor-pointer">
               <input

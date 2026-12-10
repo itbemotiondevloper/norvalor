@@ -109,6 +109,20 @@ export interface SiteContent {
     formSubtitle: string;
     copyrightText: string;
   };
+  privacy: LegalPageContent;
+  terms: LegalPageContent;
+}
+
+export interface LegalSection {
+  heading: string;
+  body: string;
+}
+
+export interface LegalPageContent {
+  badge: string;
+  title: string;
+  lastUpdated: string;
+  sections: LegalSection[];
 }
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
@@ -368,6 +382,80 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     formSubtitle: "Direct Principal Consultant",
     copyrightText: "NORVALOR. All rights reserved.",
   },
+  privacy: {
+    badge: "LEGAL · DATA PRIVACY",
+    title: "Privacy Policy",
+    lastUpdated: "Last Updated: November 2026 · Norvalor Medical Device Consulting",
+    sections: [
+      {
+        heading: "1. Commitment to Client Confidentiality & NDA",
+        body: "Norvalor (\"we,\" \"us,\" or \"our\") provides specialized Class I and Class II medical device quality management system (QMS) implementation, EU MDR technical documentation authoring, and shop-floor engineering consulting. We understand that our clients entrust us with proprietary medical device designs, manufacturing processes, clinical data, and regulatory filing strategies.\n\nAll proprietary technical documentation, DHR/DMR files, device blueprints, and consultation inquiries are treated under strict confidentiality standards, governed by mutual non-disclosure agreements (NDAs) executed prior to or during our engagements.",
+      },
+      {
+        heading: "2. Information We Collect",
+        body: "We only collect information necessary to provide our consulting services and respond to project inquiries:\n\n• Contact Information: Name, professional email address, company name, phone number, and job title submitted via our consultation request forms.\n• Diagnostic & Readiness Data: Responses voluntarily provided through the Class I Readiness Check (e.g., target regulatory jurisdictions, device classification status, laser marking validation readiness).\n• Technical & Log Data: Non-identifying analytics such as browser type, operating system, and referral URLs collected automatically to ensure website security and performance.",
+      },
+      {
+        heading: "3. How We Use Your Information",
+        body: "We use collected data solely for legitimate business operations:\n\n• To evaluate device classification and draft transparent fixed-fee proposals.\n• To communicate regarding scheduled technical consultations.\n• To fulfill regulatory consulting deliverables under active contracts.\n• To maintain website security and prevent fraudulent inquiries.\n\nWe never sell, rent, or monetize your contact or proprietary device information to third parties.",
+      },
+      {
+        heading: "4. Data Protection & Security Standards",
+        body: "We implement industry-standard administrative, physical, and technical safeguards to protect your personal and proprietary technical information against unauthorized access, disclosure, or destruction. Communications and project deliverables are stored in encrypted, access-controlled repositories adhering to ISO 27001 and SOC 2 aligned protocols.",
+      },
+      {
+        heading: "5. Cookies & Tracking",
+        body: "Our website uses only essential session cookies and local storage tokens strictly required for website functionality (such as remembering your dark/light theme preference). We do not employ invasive cross-site advertising trackers or third-party behavioral profiling scripts.",
+      },
+      {
+        heading: "6. Your Rights (GDPR & US Regulations)",
+        body: "Depending on your location, you have rights under the EU General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), and applicable US state privacy laws, including the right to request access, correction, or deletion of your personal data.\n\nTo exercise these rights, please contact our privacy compliance officer directly at: info@norvalor.com",
+      },
+      {
+        heading: "7. Contact Us",
+        body: "If you have any questions about this Privacy Policy or our client confidentiality protocols, please contact:\n\nNORVALOR Medical Device Engineering & Consulting\nQuality, Regulatory & Manufacturing Practice\ninfo@norvalor.com",
+      },
+    ],
+  },
+  terms: {
+    badge: "LEGAL · TERMS OF SERVICE",
+    title: "Terms of Service",
+    lastUpdated: "Last Updated: November 2026 · Norvalor Medical Device Consulting",
+    sections: [
+      {
+        heading: "1. Acceptance of Terms",
+        body: "By accessing the website of Norvalor (\"we,\" \"us,\" or \"our\") or engaging our medical device regulatory, quality assurance, and manufacturing engineering services, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you should not access this website or contract our services.",
+      },
+      {
+        heading: "2. Scope of Professional Consulting Services",
+        body: "Norvalor provides advisory and hands-on consulting services specializing in Class I and Class II medical devices, including but not limited to:\n\n• FDA QMSR (21 CFR Part 820) and ISO 13485:2016 quality management system build-out and gap assessments.\n• EU MDR (Regulation 2017/745) Annex II/III technical documentation authoring and GSPR compilation.\n• Unique Device Identification (UDI) 2D Data Matrix laser direct part marking and verification.\n• ISO 14971 risk management files and IQ/OQ/PQ manufacturing process validation.\n\nAll formal consulting engagements are governed by an executed Master Services Agreement (MSA) or formal Statement of Work (SOW), which supersedes these general website terms in the event of any conflict.",
+      },
+      {
+        heading: "3. Regulatory & Legal Disclaimers",
+        body: "Advisory Nature: Norvalor provides expert technical, regulatory, and quality consulting based on our professional engineering judgment and applicable standards. While we build defensible, audit-ready quality systems and technical files, final regulatory clearance, CE marking, Notified Body approvals, and FDA decisions remain within the sole discretion of the respective regulatory authorities.\n\nNot Legal Counsel: Our consulting deliverables and regulatory assessments do not constitute formal legal advice. Clients are encouraged to consult qualified legal counsel for statutory legal disputes or corporate compliance interpretations.",
+      },
+      {
+        heading: "4. Client Responsibilities & Technical Accuracy",
+        body: "Client acknowledges that the efficacy of regulatory documentation and quality systems relies on the accuracy and completeness of technical data, manufacturing specifications, material certifications, and testing reports provided by the client. Client represents that all technical inputs provided to Norvalor are true, accurate, and non-infringing.",
+      },
+      {
+        heading: "5. Intellectual Property Rights",
+        body: "Client Work Product: Upon receipt of full payment under an executed SOW, all customized technical files, device master records (DMR), SOPs, and project documentation created specifically for the client belong exclusively to the client.\n\nPre-existing Frameworks: Norvalor retains ownership of our pre-existing proprietary templates, audit checklists, diagnostic algorithms, and methodology frameworks utilized across engagements.",
+      },
+      {
+        heading: "6. Fixed-Fee Proposals & Payment Terms",
+        body: "Norvalor champions transparent, predictable fixed-fee scopes. Specific milestone payment schedules, deliverables, and review rounds are detailed in each executed proposal or SOW. Out-of-scope work requires written mutual agreement prior to execution.",
+      },
+      {
+        heading: "7. Limitation of Liability",
+        body: "To the maximum extent permitted by applicable law, in no event shall Norvalor, its founders, or affiliates be liable for indirect, incidental, punitive, or consequential damages resulting from regulatory audits, manufacturing downtime, or commercial product launches. Norvalor's aggregate liability arising out of any engagement shall not exceed the total fees paid by the client under the applicable SOW.",
+      },
+      {
+        heading: "8. Contact Information",
+        body: "For legal inquiries regarding these terms or commercial service contracts:\n\nNORVALOR Legal & Contracts Department\nEmail: info@norvalor.com\nWebsite: https://norvalor.com",
+      },
+    ],
+  },
 };
 
 const CONTENT_DOC_PATH = ["site_content", "main"] as const;
@@ -393,6 +481,8 @@ export async function getSiteContent(): Promise<SiteContent> {
       readiness: { ...DEFAULT_SITE_CONTENT.readiness, ...data.readiness },
       whyNorvalor: { ...DEFAULT_SITE_CONTENT.whyNorvalor, ...data.whyNorvalor },
       footer: { ...DEFAULT_SITE_CONTENT.footer, ...data.footer },
+      privacy: { ...DEFAULT_SITE_CONTENT.privacy, ...data.privacy },
+      terms: { ...DEFAULT_SITE_CONTENT.terms, ...data.terms },
     };
   } catch (err) {
     console.error("Failed to fetch site content from Firestore:", err);

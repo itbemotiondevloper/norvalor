@@ -22,6 +22,8 @@ const SECTIONS: { id: keyof SiteContent; label: string }[] = [
   { id: "readiness", label: "Readiness Check" },
   { id: "whyNorvalor", label: "Why NORVALOR" },
   { id: "footer", label: "Footer & Contact" },
+  { id: "privacy", label: "Privacy Policy" },
+  { id: "terms", label: "Terms of Service" },
 ];
 
 function Field({
@@ -291,6 +293,23 @@ export default function AdminContentPage() {
             />
             {data.capabilities.items.map((item, idx) => (
               <div key={item.id} className="p-4 rounded-xl bg-black/30 border border-white/[0.06] space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-brand-400">
+                    Card {idx + 1}
+                  </span>
+                  {data.capabilities.items.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const items = data.capabilities.items.filter((_, i) => i !== idx);
+                        setData({ ...data, capabilities: { ...data.capabilities, items } });
+                      }}
+                      className="text-[11px] font-mono text-red-400 hover:text-red-300"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
                 <div className="text-xs font-mono text-brand-400">CARD {item.number}</div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <Field
@@ -336,6 +355,32 @@ export default function AdminContentPage() {
                 />
               </div>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                const nextNum = String(data.capabilities.items.length + 1).padStart(2, "0");
+                setData({
+                  ...data,
+                  capabilities: {
+                    ...data.capabilities,
+                    items: [
+                      ...data.capabilities.items,
+                      {
+                        id: `cap-${Date.now()}`,
+                        number: nextNum,
+                        tag: "NEW CAPABILITY",
+                        title: "New Capability",
+                        points: ["Key deliverable 1", "Key deliverable 2"],
+                        scope: "Fixed-fee scope",
+                      },
+                    ],
+                  },
+                });
+              }}
+              className="px-4 py-2 rounded-xl border border-dashed border-white/20 text-xs font-mono text-zinc-300 hover:border-brand-500/50 hover:text-brand-400 transition-colors"
+            >
+              + Add Capability Card
+            </button>
           </>
         )}
 
@@ -371,6 +416,23 @@ export default function AdminContentPage() {
             />
             {data.audience.cards.map((card, idx) => (
               <div key={card.id} className="p-4 rounded-xl bg-black/30 border border-white/[0.06] space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-brand-400">
+                    Card {idx + 1}
+                  </span>
+                  {data.audience.cards.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const cards = data.audience.cards.filter((_, i) => i !== idx);
+                        setData({ ...data, audience: { ...data.audience, cards } });
+                      }}
+                      className="text-[11px] font-mono text-red-400 hover:text-red-300"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
                 <Field
                   label={`Card ${idx + 1} Title`}
                   value={card.title}
@@ -392,6 +454,28 @@ export default function AdminContentPage() {
                 />
               </div>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setData({
+                  ...data,
+                  audience: {
+                    ...data.audience,
+                    cards: [
+                      ...data.audience.cards,
+                      {
+                        id: `aud-${Date.now()}`,
+                        title: "New Audience",
+                        desc: "Describe who you serve and how Norvalor supports them.",
+                      },
+                    ],
+                  },
+                });
+              }}
+              className="px-4 py-2 rounded-xl border border-dashed border-white/20 text-xs font-mono text-zinc-300 hover:border-brand-500/50 hover:text-brand-400 transition-colors"
+            >
+              + Add Audience Card
+            </button>
           </>
         )}
 
@@ -576,7 +660,21 @@ export default function AdminContentPage() {
             </div>
             {data.whyNorvalor.benefits.map((b, idx) => (
               <div key={b.num} className="p-4 rounded-xl bg-black/30 border border-white/[0.06] space-y-3">
-                <div className="text-xs font-mono text-brand-400">BENEFIT {b.num}</div>
+                <div className="flex items-center justify-between justify-between gap-2">
+                  <div className="text-xs font-mono text-brand-400">BENEFIT {b.num}</div>
+                  {data.whyNorvalor.benefits.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const benefits = data.whyNorvalor.benefits.filter((_, i) => i !== idx);
+                        setData({ ...data, whyNorvalor: { ...data.whyNorvalor, benefits } });
+                      }}
+                      className="text-[11px] font-mono text-red-400 hover:text-red-300"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <Field
                     label="Title"
@@ -621,6 +719,31 @@ export default function AdminContentPage() {
                 />
               </div>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                const nextNum = String(data.whyNorvalor.benefits.length + 1).padStart(2, "0");
+                setData({
+                  ...data,
+                  whyNorvalor: {
+                    ...data.whyNorvalor,
+                    benefits: [
+                      ...data.whyNorvalor.benefits,
+                      {
+                        num: nextNum,
+                        tag: "KEY ADVANTAGE",
+                        title: "New Benefit",
+                        subtitle: "Describe this Norvalor advantage.",
+                        points: ["Key point 1", "Key point 2"],
+                      },
+                    ],
+                  },
+                });
+              }}
+              className="px-4 py-2 rounded-xl border border-dashed border-white/20 text-xs font-mono text-zinc-300 hover:border-brand-500/50 hover:text-brand-400 transition-colors"
+            >
+              + Add Benefit Card
+            </button>
           </>
         )}
 
@@ -675,6 +798,87 @@ export default function AdminContentPage() {
             />
           </>
         )}
+
+        {(activeTab === "privacy" || activeTab === "terms") && (() => {
+          const key = activeTab;
+          const legal = data[key];
+          return (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Field
+                  label="Badge"
+                  value={legal.badge}
+                  onChange={(v) => setData({ ...data, [key]: { ...legal, badge: v } })}
+                />
+                <Field
+                  label="Page Title"
+                  value={legal.title}
+                  onChange={(v) => setData({ ...data, [key]: { ...legal, title: v } })}
+                />
+              </div>
+              <Field
+                label="Last Updated Line"
+                value={legal.lastUpdated}
+                onChange={(v) => setData({ ...data, [key]: { ...legal, lastUpdated: v } })}
+              />
+
+              <div className="space-y-4 pt-2">
+                {legal.sections.map((sec, i) => (
+                  <div key={i} className="p-4 rounded-xl bg-black/30 border border-white/10 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-brand-400">
+                        Section {i + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const sections = legal.sections.filter((_, idx) => idx !== i);
+                          setData({ ...data, [key]: { ...legal, sections } });
+                        }}
+                        className="text-[11px] font-mono text-red-400 hover:text-red-300"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    <Field
+                      label="Section Heading"
+                      value={sec.heading}
+                      onChange={(v) => {
+                        const sections = [...legal.sections];
+                        sections[i] = { ...sections[i], heading: v };
+                        setData({ ...data, [key]: { ...legal, sections } });
+                      }}
+                    />
+                    <Field
+                      label="Section Body"
+                      multiline
+                      value={sec.body}
+                      onChange={(v) => {
+                        const sections = [...legal.sections];
+                        sections[i] = { ...sections[i], body: v };
+                        setData({ ...data, [key]: { ...legal, sections } });
+                      }}
+                    />
+                  </div>
+                ))}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const sections = [
+                      ...legal.sections,
+                      { heading: `${legal.sections.length + 1}. New Section`, body: "" },
+                    ];
+                    setData({ ...data, [key]: { ...legal, sections } });
+                  }}
+                  className="px-4 py-2 rounded-xl border border-dashed border-white/20 text-xs font-mono text-zinc-300 hover:border-brand-500/50 hover:text-brand-400 transition-colors"
+                >
+                  + Add Section
+                </button>
+              </div>
+            </>
+          );
+        })()}
       </div>
     </div>
   );

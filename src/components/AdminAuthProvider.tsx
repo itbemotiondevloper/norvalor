@@ -2,9 +2,12 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import {
+  EmailAuthProvider,
   onAuthStateChanged,
+  reauthenticateWithCredential,
   signInWithEmailAndPassword,
   signOut as firebaseSignOut,
+  updatePassword,
   type User,
 } from "firebase/auth";
 import { auth, isFirebaseConfigured } from "@/lib/firebase";
@@ -15,6 +18,7 @@ interface AdminAuthContextValue {
   configured: boolean;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
 }
 
 const AdminAuthContext = createContext<AdminAuthContextValue>({
@@ -23,6 +27,7 @@ const AdminAuthContext = createContext<AdminAuthContextValue>({
   configured: isFirebaseConfigured,
   signIn: async () => {},
   signOut: async () => {},
+  changePassword: async () => {},
 });
 
 export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
@@ -51,9 +56,28 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
     await firebaseSignOut(auth);
   };
 
+  const changePassword = async (currentPassword: string, newPassword: string) => {
+    if (!auth?.currentUser || !auth.currentUser.email) {
+      throw new Error("You must be signed in with an email account to change your password.");
+    }
+    const credential = EmailAuthProvider.credential(
+      auth.currentUser.email,
+      currentPassword
+    );
+    await reauthenticateWithCredential(auth.currentUser, credential);
+    await updatePassword(auth.currentUser, newPassword);
+  };
+
   return (
     <AdminAuthContext.Provider
-      value={{ user, loading, configured: isFirebaseConfigured, signIn, signOut }}
+      value={{
+        user,
+        loading,
+        configured: isFirebaseConfigured,
+        signIn,
+        signOut,
+        changePassword,
+      }}
     >
       {children}
     </AdminAuthContext.Provider>

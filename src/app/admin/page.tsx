@@ -6,27 +6,28 @@ import {
   FileEdit,
   Search,
   Inbox,
-  Database,
   CheckCircle2,
   ArrowUpRight,
   Globe,
+  KeyRound,
 } from "lucide-react";
+import { useAdminAuth } from "@/components/AdminAuthProvider";
 import { isFirebaseConfigured } from "@/lib/firebase";
-import { DEFAULT_SITE_CONTENT, saveSiteContent } from "@/lib/siteContent";
 import {
   DEFAULT_SEO_PAGES,
-  DEFAULT_SEO_SETTINGS,
   getAllSeoPages,
-  saveSeoGlobalSettings,
-  saveSeoPage,
 } from "@/lib/seoConfig";
 import { getEnquiries, type Enquiry } from "@/lib/enquiries";
 
 export default function AdminOverviewPage() {
+  const { user, changePassword } = useAdminAuth();
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [seoCount, setSeoCount] = useState(DEFAULT_SEO_PAGES.length);
-  const [seeding, setSeeding] = useState(false);
-  const [seedMessage, setSeedMessage] = useState<string | null>(null);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [pwSaving, setPwSaving] = useState(false);
+  const [pwStatus, setPwStatus] = useState<{ ok: boolean; msg: string } | null>(null);
 
   useEffect(() => {
     if (!isFirebaseConfigured) return;
@@ -38,22 +39,31 @@ export default function AdminOverviewPage() {
       .catch(() => {});
   }, []);
 
-  const handleSeedDatabase = async () => {
-    setSeeding(true);
-    setSeedMessage(null);
+  const handlePasswordUpdate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPwStatus(null);
+    if (newPassword.length < 6) {
+      setPwStatus({ ok: false, msg: "New password must be at least 6 characters." });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwStatus({ ok: false, msg: "New passwords do not match." });
+      return;
+    }
+    setPwSaving(true);
     try {
-      await saveSiteContent(DEFAULT_SITE_CONTENT);
-      await Promise.all(DEFAULT_SEO_PAGES.map((page) => saveSeoPage(page)));
-      await saveSeoGlobalSettings(DEFAULT_SEO_SETTINGS);
-      setSeedMessage(
-        "Seeded site_content/main, seo_pages (/, /privacy, /terms), and seo_settings/global into Firestore."
-      );
+      await changePassword(currentPassword, newPassword);
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setPwStatus({ ok: true, msg: "Admin password updated successfully." });
     } catch (err: unknown) {
-      setSeedMessage(
-        err instanceof Error ? err.message : "Failed to seed Firestore."
-      );
+      setPwStatus({
+        ok: false,
+        msg: err instanceof Error ? err.message : "Failed to update password.",
+      });
     } finally {
-      setSeeding(false);
+      setPwSaving(false);
     }
   };
 
@@ -73,23 +83,7 @@ export default function AdminOverviewPage() {
             Edit website copy, manage SEO metadata &amp; sitemaps, and review client enquiries.
           </p>
         </div>
-
-        <button
-          onClick={handleSeedDatabase}
-          disabled={seeding || !isFirebaseConfigured}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-black bg-brand-500 hover:bg-brand-400 disabled:opacity-50 transition-all shrink-0"
-        >
-          <Database className="size-4" />
-          <span>{seeding ? "Seeding Firestore..." : "Seed Current Data to Firestore"}</span>
-        </button>
       </div>
-
-      {seedMessage && (
-        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono flex items-center gap-2.5">
-          <CheckCircle2 className="size-4 shrink-0" />
-          <span>{seedMessage}</span>
-        </div>
-      )}
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -162,6 +156,88 @@ export default function AdminOverviewPage() {
             /robots.txt ↗
           </a>
         </div>
+      </div>
+
+      {/* Change Admin Password */}
+      <div className="p-6 rounded-2xl bg-[#090e17] border border-white/10 max-w-xl">
+        <div className="flex items-center gap-2 text-xs font-mono text-brand-400 uppercase tracking-wider mb-1">
+          <KeyRound className="size-4" />
+          <span>Admin Account Security</span>
+        </div>
+        <h2 className="font-display text-lg font-bold text-white">
+          Change Login Password
+        </h2>
+        <p className="text-xs text-zinc-400 mt-1 mb-4">
+          Signed in as <span className="font-mono text-zinc-200">{user?.email ?? "Admin"}</span>
+        </p>
+
+        <form onSubmit={handlePasswordUpdate} className="space-y-3">
+          <div>
+            <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+              Current Password
+            </label>
+            <input
+              type="password"
+              required
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              placeholder="Enter current password"
+              className="w-full px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white focus:outline-none focus:border-brand-500"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+                New Password
+              </label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Min 6 characters"
+                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white focus:outline-none focus:border-brand-500"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1">
+                Confirm New Password
+              </label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Repeat new password"
+                className="w-full px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white focus:outline-none focus:border-brand-500"
+              />
+            </div>
+          </div>
+
+          {pwStatus && (
+            <p
+              className={`text-xs font-mono px-3 py-2 rounded-lg border ${
+                pwStatus.ok
+                  ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                  : "bg-red-500/10 border-red-500/30 text-red-400"
+              }`}
+            >
+              {pwStatus.msg}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={pwSaving || !isFirebaseConfigured || !user}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-black bg-brand-500 hover:bg-brand-400 disabled:opacity-50 transition-all"
+          >
+            <KeyRound className="size-3.5" />
+            <span>{pwSaving ? "Updating..." : "Update Password"}</span>
+          </button>
+        </form>
       </div>
     </div>
   );

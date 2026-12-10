@@ -21,14 +21,8 @@ export default function FoundersSection() {
 
   // Track scroll position to advance the active pillar
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    let nextIdx = 0;
-    if (latest >= 0.65) {
-      nextIdx = 2;
-    } else if (latest >= 0.3) {
-      nextIdx = 1;
-    } else {
-      nextIdx = 0;
-    }
+    const count = Math.max(1, PILLARS.length);
+    const nextIdx = Math.min(count - 1, Math.max(0, Math.floor(latest * count)));
     setActiveIdx(nextIdx);
   });
 
@@ -36,7 +30,7 @@ export default function FoundersSection() {
     if (!containerRef.current) return;
     const containerTop = containerRef.current.getBoundingClientRect().top + window.scrollY;
     const totalHeight = containerRef.current.scrollHeight - window.innerHeight;
-    const targetScroll = containerTop + (idx / (PILLARS.length - 1)) * totalHeight;
+    const targetScroll = containerTop + (idx / Math.max(1, PILLARS.length - 1)) * totalHeight;
     window.scrollTo({
       top: targetScroll,
       behavior: "smooth",
@@ -172,7 +166,7 @@ export default function FoundersSection() {
                       </div>
 
                       <span className="text-xs font-mono text-neutral-400 dark:text-zinc-600">
-                        0{idx + 1} / 03
+                        {String(idx + 1).padStart(2, "0")} / {String(PILLARS.length).padStart(2, "0")}
                       </span>
                     </div>
 

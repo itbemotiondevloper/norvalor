@@ -41,7 +41,7 @@ export default function ProcessSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-30px" }}
               transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className={`group relative p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#090e17] border border-neutral-200 dark:border-white/[0.08] hover:border-brand-500/40 transition-all duration-300 shadow-sm hover:shadow-md dark:shadow-none hover:-translate-y-1 flex flex-col justify-between min-h-[175px] sm:min-h-[195px] lg:min-h-[185px] overflow-hidden ${step.colSpan}`}
+              className={`group relative p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#090e17] border border-neutral-200 dark:border-white/[0.08] hover:border-brand-500/40 transition-all duration-300 shadow-sm hover:shadow-md dark:shadow-none hover:-translate-y-1 flex flex-col justify-between min-h-[175px] sm:min-h-[195px] lg:min-h-[185px] overflow-hidden ${idx < 2 ? "lg:col-span-6" : "lg:col-span-4"}`}
             >
               <div>
                 {/* Top Row: Phase Tag & Circular Checkmark Badge */}

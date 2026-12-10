@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAllSeoPages, getSeoGlobalSettings } from "@/lib/seoConfig";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const [pages, settings] = await Promise.all([
@@ -19,7 +19,7 @@ export async function GET() {
   const baseUrl = settings.siteUrl.replace(/\/+$/, "");
   const indexable = pages.filter((p) => p.robotsIndex === "index");
 
-  const urls = indexable
+  const pageUrls = indexable
     .map((p) => {
       const loc = `${baseUrl}${p.path === "/" ? "" : p.path}`;
       const lastmod = p.updatedAt
@@ -29,6 +29,10 @@ export async function GET() {
       return `  <url>\n    <loc>${loc}</loc>\n    ${lastmod}\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
     })
     .join("\n");
+
+  const llmUrl = `  <url>\n    <loc>${baseUrl}/llm.txt</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>`;
+
+  const urls = pageUrls ? `${pageUrls}\n${llmUrl}` : llmUrl;
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
 

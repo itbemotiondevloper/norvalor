@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSeoGlobalSettings } from "@/lib/seoConfig";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const settings = await getSeoGlobalSettings();

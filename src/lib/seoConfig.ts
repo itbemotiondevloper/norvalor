@@ -34,6 +34,7 @@ export interface SeoGlobalSettings {
   siteName: string;
   siteUrl: string;
   robotsTxt: string;
+  llmTxt?: string;
   sitemapEnabled: boolean;
   defaultOgImage: string;
   googleSiteVerification: string;
@@ -128,7 +129,7 @@ export const DEFAULT_SEO_PAGES: SeoPageConfig[] = [
 export const DEFAULT_SEO_SETTINGS: SeoGlobalSettings = {
   siteName: "NORVALOR",
   siteUrl: SITE_URL,
-  robotsTxt: `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE_URL}/sitemap.xml`,
+  robotsTxt: `User-agent: *\nAllow: /\nAllow: /llm.txt\nDisallow: /admin/\n\nSitemap: ${SITE_URL}/sitemap.xml`,
   sitemapEnabled: true,
   defaultOgImage: `${SITE_URL}/images/hero-instrument.jpg`,
   googleSiteVerification: "",

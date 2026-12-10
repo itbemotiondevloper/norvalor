@@ -35,22 +35,14 @@ export default function CapabilitiesPinned() {
     calculateDistance();
     window.addEventListener("resize", calculateDistance);
     return () => window.removeEventListener("resize", calculateDistance);
-  }, []);
+  }, [SERVICES.length]);
 
   // Smooth horizontal translation driven by vertical scroll
   const x = useTransform(scrollYProgress, [0, 1], [0, -maxScrollX]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    let nextIdx = 0;
-    if (latest >= 0.72) {
-      nextIdx = 3;
-    } else if (latest >= 0.45) {
-      nextIdx = 2;
-    } else if (latest >= 0.18) {
-      nextIdx = 1;
-    } else {
-      nextIdx = 0;
-    }
+    const count = Math.max(1, SERVICES.length);
+    const nextIdx = Math.min(count - 1, Math.max(0, Math.floor(latest * count)));
     setActiveIdx(nextIdx);
   });
 
@@ -80,7 +72,10 @@ export default function CapabilitiesPinned() {
             </span>
             <div className="flex items-center gap-3 mt-1.5">
               <span className="font-mono text-xs font-semibold text-brand-600 dark:text-brand-400">
-                0{activeIdx + 1} <span className="text-neutral-400 dark:text-zinc-600">/ 04</span>
+                {String(activeIdx + 1).padStart(2, "0")}{" "}
+                <span className="text-neutral-400 dark:text-zinc-600">
+                  / {String(capabilities.items.length).padStart(2, "0")}
+                </span>
               </span>
               <div className="w-24 sm:w-32 h-1 bg-neutral-200 dark:bg-white/10 rounded-full overflow-hidden">
                 <motion.div

@@ -73,7 +73,7 @@ function HangingInteractiveVisual() {
               isHovered
                 ? {}
                 : {
-                    height: [26, 30, 26],
+                    scaleY: [0.92, 1.06, 0.92],
                     rotate: [0, -1, 0, 1, 0],
                   }
             }
@@ -92,7 +92,7 @@ function HangingInteractiveVisual() {
               isHovered
                 ? {}
                 : {
-                    height: [30, 26, 30],
+                    scaleY: [1.06, 0.92, 1.06],
                     rotate: [0, 1, 0, -1, 0],
                   }
             }
